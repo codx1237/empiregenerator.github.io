@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Empire Generator — Forge Your Legacy | Official App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0B0E17, #03050A);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        /* main card — app interface style */
+        .hero {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(12, 15, 24, 0.65);
+            backdrop-filter: blur(20px);
+            border-radius: 72px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,240,0.05);
+            overflow: hidden;
+            padding: 40px 40px 50px;
+            transition: all 0.2s;
+        }
+
+        /* header */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .title-badge h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #F9E0A0, #D4AF37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .title-badge p {
+            color: #a99464;
+            font-weight: 500;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
+
+        .pro-pill {
+            background: rgba(212,175,55,0.15);
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #E4C268;
+            border: 0.5px solid rgba(212,175,55,0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        /* two columns */
+        .content-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .info-panel {
+            flex: 1.2;
+            min-width: 240px;
+        }
+
+        .mockup-panel {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .style-showcase {
+            background: rgba(0,0,0,0.35);
+            border-radius: 48px;
+            padding: 24px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(255,215,150,0.2);
+        }
+
+        .style-showcase h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #cbbd8c;
+            margin-bottom: 18px;
+        }
+
+        .style-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .style-tag {
+            background: #1E212C;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #e9e2cf;
+            font-size: 0.95rem;
+            border-left: 3px solid #D4AF37;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 24px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            color: #E0D6BF;
+            font-weight: 500;
+        }
+
+        .feature-list li span:first-child {
+            font-size: 1.6rem;
+        }
+
+        /* APP STORE BUTTON (real link, no "coming soon") */
+        .app-store-btn {
+            background: linear-gradient(95deg, #2B2E3C, #1A1D28);
+            border: 1px solid rgba(212,175,55,0.8);
+            border-radius: 48px;
+            padding: 14px 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 28px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #F5DEB3;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .app-store-btn:hover {
+            background: linear-gradient(95deg, #3A3E52, #242838);
+            border-color: #E4C268;
+            transform: scale(1.02);
+        }
+
+        /* legal links row */
+        .legal-links {
+            margin-top: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .legal-links a {
+            color: #D4AF37;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted rgba(212,175,55,0.4);
+            transition: 0.2s;
+        }
+        .legal-links a:hover {
+            color: #F5DEB3;
+            border-bottom-color: #F5DEB3;
+        }
+        .legal-separator {
+            color: #5e5a4a;
+        }
+
+        /* iPhone mockup (exact screenshot style) */
+        .iphone-mock {
+            background: #0C0F16;
+            border-radius: 44px;
+            box-shadow: 0 30px 40px -15px black, inset 0 0 0 4px rgba(255,215,150,0.2);
+            width: 100%;
+            max-width: 300px;
+            overflow: hidden;
+            border: 1px solid #3A3A44;
+        }
+
+        .mock-screen {
+            padding: 18px 16px 22px;
+            background: #11141E;
+        }
+
+        .mock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+        }
+
+        .mock-header h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFE6B0, #C2A245);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .mock-badge {
+            font-size: 0.65rem;
+            background: rgba(212,175,55,0.2);
+            padding: 4px 8px;
+            border-radius: 30px;
+            color: #E2BC6E;
+        }
+
+        .style-pills-mock {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .pill {
+            background: #202433;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #cdc2a0;
+        }
+
+        .image-upload-mock {
+            background: #1A1E2A;
+            border-radius: 24px;
+            margin: 18px 0;
+            padding: 14px;
+            text-align: center;
+            border: 1px dashed #E4B363;
+        }
+
+        .image-upload-mock p {
+            font-size: 0.75rem;
+            color: #DBCA93;
+        }
+
+        .generate-btn-mock {
+            background: #C9A03D;
+            color: #0F0F16;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px black;
+        }
+
+        .mock-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            font-size: 0.6rem;
+            color: #6B6344;
+        }
+
+        hr {
+            margin: 28px 0 10px;
+            border-color: rgba(212,175,55,0.2);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5E5A4A;
+            margin-top: 30px;
+        }
+
+        /* Modal Styles for Terms & Privacy */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #11151f;
+            border-radius: 48px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 32px 36px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.6);
+            color: #ece3cf;
+            font-family: inherit;
+            position: relative;
+        }
+
+        .modal-content h2 {
+            color: #D4AF37;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-left: 4px solid #D4AF37;
+            padding-left: 18px;
+        }
+
+        .modal-content h3 {
+            margin-top: 24px;
+            margin-bottom: 10px;
+            color: #e2ca87;
+        }
+
+        .modal-content p, .modal-content li {
+            line-height: 1.5;
+            margin-bottom: 12px;
+            color: #cfc9b4;
+        }
+
+        .modal-content ul {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: rgba(212,175,55,0.2);
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #E4C268;
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            background: rgba(212,175,55,0.5);
+            color: white;
+        }
+
+        @media (max-width: 780px) {
+            .hero {
+                padding: 28px 20px 36px;
+            }
+            .title-badge h1 {
+                font-size: 2rem;
+            }
+            .app-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .modal-content {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="app-header">
+        <div class="title-badge">
+            <h1>Empire Generator <span style="font-size: 1.6rem;">⚔️</span></h1>
+            <p>Forge your legacy • AI Empire Portraits</p>
+        </div>
+        <div class="pro-pill">
+            PRO 🔥
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <!-- LEFT SIDE: Description & features & legal links -->
+        <div class="info-panel">
+            <div class="style-showcase">
+                <h3>🎭 SELECT YOUR STYLE</h3>
+                <div class="style-icons">
+                    <div class="style-tag">🏛️ Roman</div>
+                    <div class="style-tag">🕌 Ottoman</div>
+                    <div class="style-tag">🏺 Greek</div>
+                    <div class="style-tag">🐎 Mongol</div>
+                    <div class="style-tag">🛡️ Spartan</div>
+                    <div class="style-tag">𓂀 Egyptian</div>
+                </div>
+            </div>
+
+            <ul class="feature-list">
+                <li><span>📸</span> <strong>Upload your photo</strong> — become the ruler</li>
+                <li><span>🎨</span> <strong>AI Empire transformation</strong> — Roman legions, Ottoman grandeur, Spartan fury</li>
+                <li><span>⚡</span> <strong>Instant generation</strong> — high‑resolution epic art</li>
+                <li><span>🏆</span> <strong>Historical & warriors styles</strong> — plus exclusive PRO assets</li>
+            </ul>
+
+            <!-- APP STORE BUTTON - live link (replace # with your actual App Store link when available) -->
+            <a href="#" class="app-store-btn" id="appStoreLink">
+                📱 App Store <span style="font-size: 1.3rem;">↗</span>
+            </a>
+            <p style="margin-top: 12px; font-size: 0.7rem; color:#847952;">Download Empire Generator — turn selfies into legendary rulers</p>
+
+            <!-- Terms + Privacy Links (modal) -->
+            <div class="legal-links">
+                <a href="#" id="termsLink">Terms of Use</a>
+                <span class="legal-separator">•</span>
+                <a href="#" id="privacyLink">Privacy Policy</a>
+                <span class="legal-separator">•</span>
+                <span style="color:#7a7252;">© 2026 Empire Gen</span>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: iPhone mockup / exact screenshot representation -->
+        <div class="mockup-panel">
+            <div class="iphone-mock">
+                <div class="mock-screen">
+                    <div class="mock-header">
+                        <h4>Empire <span style="font-weight:400;">Gen</span></h4>
+                        <div class="mock-badge">PRO</div>
+                    </div>
+                    <div style="margin: 8px 0 4px;">
+                        <span style="font-size: 0.6rem; color:#BBAA77;">All Styles &nbsp;|&nbsp; Historical &nbsp;|&nbsp; Warriors</span>
+                    </div>
+                    <div style="margin: 12px 0 8px 0;">
+                        <span style="font-size: 0.7rem; font-weight: 600; color:#EBDAA9;">Select your style</span>
+                    </div>
+                    <div style="display: flex; gap: 18px; margin-bottom: 12px;">
+                        <span style="font-size: 0.75rem; font-weight: bold; border-bottom: 2px solid #D4AF37; padding-bottom: 3px; color:#F5DEB3;">IMAGES</span>
+                        <span style="font-size: 0.7rem; color:#9E9372;">VIDEOS</span>
+                    </div>
+                    <div class="style-pills-mock">
+                        <div class="pill" style="background:#2C241A;">Ottoman</div>
+                        <div class="pill">Roman</div>
+                        <div class="pill">Greek</div>
+                        <div class="pill">Mongol</div>
+                        <div class="pill">Egyptian</div>
+                    </div>
+                    <!-- PHOTO UPLOAD AREA — represents "upload your photo to generate an image" (Home Screen) -->
+                    <div class="image-upload-mock">
+                        <div style="font-size: 1.5rem; margin-bottom: 6px;">📷➕</div>
+                        <p><strong>Upload your photo</strong><br>👑 Become the Empire ruler</p>
+                        <div style="background: #2D3040; width: 80%; margin: 8px auto; height: 2px; border-radius: 4px;"></div>
+                        <p style="font-size: 0.65rem; margin-top: 6px;">tap to select from camera roll</p>
+                    </div>
+                    <div class="generate-btn-mock">
+                        ⚡ Generate Image
+                    </div>
+                    <div class="mock-footer">
+                        <span>⚙️ Settings</span>
+                        <span>🎨 AI v2.5</span>
+                    </div>
+                    <div style="font-size: 0.55rem; text-align: center; margin-top: 12px; color:#514B33;">
+                        home screen · instant epic art
+                    </div>
+                </div>
+                <div style="height: 12px; background: #0A0C12; border-radius: 40px; width: 110px; margin: 8px auto 6px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+        <div style="display: flex; gap: 24px;">
+            <div><span style="color:#D4AF37;">🏛️</span> <span style="color:#B9AA7C;">Roman Empire</span></div>
+            <div><span style="color:#D4AF37;">🕌</span> <span style="color:#B9AA7C;">Ottoman</span></div>
+            <div><span style="color:#D4AF37;">⚔️</span> <span style="color:#B9AA7C;">Spartan</span></div>
+        </div>
+        <div style="font-size: 0.7rem; color:#6F684B;">Empire Generator — official app preview</div>
+    </div>
+    <div class="copyright">
+        📱 The uploaded picture is the Home Screen of the app. AI Empire Portrait Generator. All rights reserved.
+    </div>
+</div>
+
+<!-- MODAL: Terms of Use -->
+<div id="termsModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeTermsBtn">&times;</button>
+        <h2>📜 Terms of Use</h2>
+        <p><strong>Effective Date:</strong> April 2, 2026</p>
+        <p>Welcome to Empire Generator ("the App"). By downloading, accessing, or using Empire Generator, you agree to be bound by these Terms of Use. If you do not agree, please do not use the App.</p>
+        
+        <h3>1. Use of the App</h3>
+        <p>Empire Generator allows users to upload personal photos and transform them into AI-generated themed portraits (Roman, Ottoman, Greek, Mongol, Spartan, Egyptian, etc.). You retain all ownership of your original photos, but by uploading you grant the App a temporary license to process and generate your empire portrait. Generated images may be stored locally on your device.</p>
+        
+        <h3>2. User Content & Conduct</h3>
+        <p>You are solely responsible for the photos you upload. You must not upload content that is illegal, obscene, harassing, or infringes on third-party rights. Empire Generator reserves the right to refuse any content or suspend access for violations.</p>
+        
+        <h3>3. In-App Purchases & PRO Features</h3>
+        <p>Empire Generator offers a PRO subscription with additional styles, HD exports, and advanced AI models. All transactions are handled via the App Store. Subscription auto-renews unless canceled at least 24 hours before the period ends. Manage subscriptions in your Apple ID settings.</p>
+        
+        <h3>4. Disclaimer</h3>
+        <p>The App provides AI-generated art for entertainment. We do not guarantee that generated images will be historically accurate. Use at your own discretion.</p>
+        
+        <h3>5. Changes & Termination</h3>
+        <p>We may update these Terms from time to time. Continued use constitutes acceptance. We may terminate access for violations.</p>
+        
+        <h3>6. Contact</h3>
+        <p>For questions: <span style="color:#D4AF37;">support@empiregenerator.com</span></p>
+        <p style="margin-top: 20px;">© 2026 Empire Generator. All rights reserved.</p>
+    </div>
+</div>
+
+<!-- MODAL: Privacy Policy -->
+<div id="privacyModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" id="closePrivacyBtn">&times;</button>
+        <h2>🔒 Privacy Policy</h2>
+        <p><strong>Last Updated:</strong> April 2, 2026</p>
+        <p>Empire Generator ("we", "our", or "the App") values your privacy. This Privacy Policy explains how we handle your information when you use our mobile application.</p>
+        
+        <h3>1. Information We Collect</h3>
+        <p><strong>Photos & Images:</strong> When you upload a photo to generate an empire portrait, the image is processed locally on your device or via our secure AI servers. We do not permanently store your original uploaded photos. Generated images remain on your device unless you choose to share them.</p>
+        <p><strong>Usage Data:</strong> We may collect anonymous analytics (e.g., feature usage, crash reports) to improve the App. No personally identifiable information is linked.</p>
+        <p><strong>In-App Purchases:</strong> All payments are processed by Apple. We do not have access to your payment details.</p>
+        
+        <h3>2. How We Use Your Information</h3>
+        <p>• To generate AI-powered empire portraits based on your uploaded photo.<br>
+        • To improve and optimize the App’s AI models and performance.<br>
+        • To respond to customer support inquiries.</p>
+        
+        <h3>3. Data Storage & Security</h3>
+        <p>Your original uploaded photo is temporarily processed and then deleted from our servers after generation (if server-side processing is used). We employ industry-standard encryption to protect data in transit. For on-device processing, no data leaves your phone without your explicit action.</p>
+        
+        <h3>4. Third-Party Services</h3>
+        <p>We may use trusted AI providers to enhance generation. Those partners are contractually bound to protect your data and only process it for the purpose of empire image generation. No data is sold to third parties.</p>
+        
+        <h3>5. Your Rights</h3>
+        <p>You can request deletion of any residual data by contacting us. You may also disable photo access via device settings, which may limit functionality.</p>
+        
+        <h3>6. Children’s Privacy</h3>
+        <p>Empire Generator is not intended for children under 13. We do not knowingly collect personal information from minors.</p>
+        
+        <h3>7. Changes to This Policy</h3>
+        <p>We may update this Privacy Policy occasionally. The latest version will always be available within the App and on this website.</p>
+        
+        <h3>8. Contact Us</h3>
+        <p>If you have any questions, please email <span style="color:#D4AF37;">privacy@empiregenerator.com</span></p>
+        <p style="margin-top: 20px;">Empire Generator — Your legacy, your privacy.</p>
+    </div>
+</div>
+
+<script>
+    // App Store link - Replace the href with your actual App Store URL when you have it.
+    // For demo, this is a placeholder, but it's a functional link (no 'coming soon' text).
+    const appStoreButton = document.getElementById('appStoreLink');
+    // When you have your official App Store link, replace '#' below with the real URL.
+    // Example: "https://apps.apple.com/app/id123456789"
+    appStoreButton.href = "https://apps.apple.com/app/empire-generator"; // Placeholder - update with real link
+    
+    // Modal Logic
+    const termsModal = document.getElementById('termsModal');
+    const privacyModal = document.getElementById('privacyModal');
+    const termsLink = document.getElementById('termsLink');
+    const privacyLink = document.getElementById('privacyLink');
+    
+    function openModal(modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal(modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    termsLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(termsModal);
+    });
+    privacyLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(privacyModal);
+    });
+    
+    // Close buttons inside modals
+    document.getElementById('closeTermsBtn').addEventListener('click', () => closeModal(termsModal));
+    document.getElementById('closePrivacyBtn').addEventListener('click', () => closeModal(privacyModal));
+    
+    // Click outside to close
+    window.addEventListener('click', (e) => {
+        if (e.target === termsModal) closeModal(termsModal);
+        if (e.target === privacyModal) closeModal(privacyModal);
+    });
+    
+    // For any keyboard escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (termsModal.style.display === 'flex') closeModal(termsModal);
+            if (privacyModal.style.display === 'flex') closeModal(privacyModal);
+        }
+    });
+</script>
+</body>
+</html>
